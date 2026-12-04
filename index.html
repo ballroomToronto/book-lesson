@@ -402,6 +402,46 @@
   @media(max-width:480px){.hero{padding-top:110px;padding-bottom:60px}.hero h1{font-size:clamp(3.25rem,16vw,5rem)}
     .hero .cta{flex-direction:column}.hero .cta .btn{width:auto}}
 
+  /* Gift card launch modal */
+  .gift-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(8,24,20,.72);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;isolation:isolate}
+  .gift-overlay::before{content:"";position:absolute;inset:-100px 0;z-index:-1;pointer-events:none;opacity:.65;background-image:radial-gradient(2px 2px at 32px 44px,rgba(255,255,255,.9) 98%,transparent),radial-gradient(2px 2px at 150px 120px,rgba(255,255,255,.65) 98%,transparent),radial-gradient(3px 3px at 280px 70px,rgba(248,224,166,.8) 98%,transparent),radial-gradient(2px 2px at 390px 180px,rgba(255,255,255,.7) 98%,transparent);background-size:430px 230px;animation:giftSnow 12s linear infinite}
+  .gift-overlay.is-open{opacity:1;visibility:visible}
+  .gift-dialog{position:relative;z-index:1;width:min(100%,900px);max-height:min(92svh,850px);overflow:auto;padding:clamp(24px,5vw,48px);border:1px solid #e4c878;border-radius:30px;background:radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.96),transparent 48%),linear-gradient(145deg,#fffdf5 0%,#f4f7f1 100%);box-shadow:0 30px 100px rgba(0,0,0,.35),inset 0 0 0 5px rgba(228,200,120,.12);transform:translateY(22px) scale(.98);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .gift-overlay.is-open .gift-dialog{transform:translateY(0) scale(1)}
+  .gift-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#e9edf3;color:#343944;font-size:24px;line-height:1;cursor:pointer}
+  .gift-kicker{margin:0 0 10px;color:#a72832;font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+  .gift-dialog h2{max-width:700px;margin:0;color:#173b2b;font-size:clamp(32px,5vw,52px);line-height:1.02;letter-spacing:-.055em}
+  .gift-lede{max-width:620px;margin:13px 0 26px;color:#5d626c;font-size:16px;line-height:1.5}
+  .gift-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .gift-option{display:flex;flex-direction:column;min-width:0;padding:14px;border:1px solid #e0e4eb;border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(25,38,60,.06)}
+  .gift-art{position:relative;display:flex;min-height:170px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;border-radius:16px;color:white;background:radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.24),transparent 42%),linear-gradient(135deg,#123a2b,#1f6747 58%,#8ea76a);box-shadow:inset 0 0 0 1px rgba(238,212,139,.65)}
+  .gift-art.family{background:radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.25),transparent 42%),linear-gradient(135deg,#651d2a,#a52d37 58%,#d29b5c)}
+  .gift-art::after{content:"";position:absolute;width:190px;height:190px;right:-56px;bottom:-92px;border:1px solid rgba(255,255,255,.32);border-radius:50%;box-shadow:0 0 0 14px rgba(255,255,255,.07),0 0 0 30px rgba(255,255,255,.05)}
+  .gift-brand{position:relative;z-index:1;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+  .gift-art-title{position:relative;z-index:1;margin:auto 0 4px;font-size:20px;font-weight:650;letter-spacing:-.04em}
+  .gift-art-value{position:relative;z-index:1;font-size:26px;font-weight:700;letter-spacing:-.05em}
+  .gift-option h3{margin:16px 2px 5px;color:#1d1d1f;font-size:18px;line-height:1.25;letter-spacing:-.035em}
+  .gift-option p{margin:0 2px 14px;color:#6e6e73;font-size:13px;line-height:1.45}
+  .gift-buy{display:block;margin-top:auto;padding:12px 14px;border-radius:12px;background:#06c;color:white;text-align:center;text-decoration:none;font-size:14px;font-weight:650;transition:background .2s,transform .2s}
+  .gift-buy:hover{background:#0077ed;transform:translateY(-1px)}
+  .gift-footnote{margin:18px 0 0;color:#777c85;font-size:11px;line-height:1.45;text-align:center}
+  .gift-reopen{position:fixed;right:18px;bottom:22px;z-index:20;display:none;padding:11px 16px;border:0;border-radius:999px;background:#1d1d1f;color:white;box-shadow:0 8px 24px rgba(0,0,0,.18);font:600 13px var(--sans);cursor:pointer}
+  .gift-reopen.is-visible{display:block}
+  @keyframes giftSnow{to{transform:translateY(100px)}}
+  @keyframes giftAssembleLeft{from{opacity:0;transform:translate(-80px,44px) scale(.84) rotate(-5deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes giftAssembleRight{from{opacity:0;transform:translate(80px,44px) scale(.84) rotate(5deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes giftCaptionLeft{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:none}}
+  @keyframes giftCaptionRight{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}
+  @keyframes giftDrop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+  .gift-overlay.is-open .gift-kicker{animation:giftDrop .55s cubic-bezier(.2,.7,.2,1) .1s both}
+  .gift-overlay.is-open #gift-title{animation:giftCaptionLeft .65s cubic-bezier(.2,.7,.2,1) .22s both}
+  .gift-overlay.is-open .gift-lede{animation:giftCaptionRight .65s cubic-bezier(.2,.7,.2,1) .34s both}
+  .gift-overlay.is-open .gift-option:first-child{animation:giftAssembleLeft .75s cubic-bezier(.2,.7,.2,1) .48s both}
+  .gift-overlay.is-open .gift-option:last-child{animation:giftAssembleRight .75s cubic-bezier(.2,.7,.2,1) .6s both}
+  .gift-overlay.is-open .gift-footnote{animation:giftDrop .55s cubic-bezier(.2,.7,.2,1) .95s both}
+  @media(max-width:620px){.gift-overlay{padding:10px}.gift-dialog{padding:27px 18px 20px;border-radius:24px}.gift-close{top:10px;right:10px}.gift-dialog h2{padding-right:26px}.gift-lede{margin-bottom:18px}.gift-options{grid-template-columns:1fr;gap:12px}.gift-option{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(0,1.2fr);gap:0 12px;padding:10px}.gift-art{grid-row:1 / span 3;min-height:155px;padding:14px}.gift-art-title{font-size:16px}.gift-art-value{font-size:22px}.gift-option h3{align-self:end;margin-top:8px;font-size:16px}.gift-option p{margin-bottom:8px;font-size:12px}.gift-buy{align-self:end;padding:10px 8px;font-size:12px}.gift-footnote{margin-top:12px}}
+  @media(prefers-reduced-motion:reduce){.gift-overlay,.gift-dialog,.gift-buy{transition:none}.gift-overlay::before,.gift-overlay.is-open .gift-kicker,.gift-overlay.is-open #gift-title,.gift-overlay.is-open .gift-lede,.gift-overlay.is-open .gift-option,.gift-overlay.is-open .gift-footnote{animation:none;opacity:1;transform:none;filter:none}}
+
 
   /* Scroll-led motion inspired by Apple's product pages */
   @keyframes appleHeroIn{from{opacity:0;transform:translateY(30px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
@@ -434,7 +474,7 @@
     <a href="#about">About</a>
     <a href="#contact">Contacts</a>
   </nav>
-  <a class="btn small gold" href="#request" data-pick="trial">Request a lesson</a>
+  <a class="btn small gold" href="#request" data-pick="trial">Book a Trial Lesson</a>
 </header>
 
 <main id="top">
@@ -448,7 +488,7 @@
       <p class="where">in Toronto</p>
       <p class="lede">It's never too late to start.</p>
       <div class="cta">
-        <a class="btn gold big pulse" href="#request" data-pick="trial">Request a trial lesson</a>
+        <a class="btn gold big pulse" href="#request" data-pick="trial">Book a Trial Lesson</a>
         <a class="btn line big" href="https://ballroomtoronto.github.io/payments/" target="_blank" rel="noopener noreferrer">Pay for a lesson</a>
         <a class="btn line big" href="#prices">See prices</a>
       </div>
@@ -478,11 +518,11 @@
       <ol class="how reveal" style="--d:220ms">
         <li>Choose a lesson<small>The price is shown on each card.</small></li>
         <li>Send a request<small>Tell me when suits you.</small></li>
-        <li>I send you an invoice<small>For the price you chose.</small></li>
+        <li>Get all the details<small>We’ll confirm the time, location, and final price before payment.</small></li>
       </ol>
 
       <div id="groups">
-      <div class="group first reveal"><div class="cards"><article class="card feat reveal" style="--d:140ms"><span class="badge">Start here</span><h3>Trial lesson and consultation</h3><p class="where2">In person, Toronto</p><ul><li>Your first private lesson with me</li><li>We talk through your goals</li><li>I show you where to start</li></ul><p class="price">Price from: <b>$99 CAD</b></p><a class="cbtn fill" href="#request" data-pick="trial">Request trial lesson</a><p class="terms">You do not pay on this website. After we agree the details, I send you an invoice for the price shown. All prices are in Canadian dollars (CAD).</p></article><article class="card reveal" style="--d:280ms"><h3>Online trial lesson</h3><p class="where2">Online</p><ul><li>One introductory online lesson</li><li>One-on-one with me</li><li>Work with me from anywhere</li></ul><p class="price">Price from: <b>$35 CAD</b></p><a class="cbtn" href="#request" data-pick="online">Request online trial</a><p class="terms">You do not pay on this website. After we agree the details, I send you an invoice for the price shown. All prices are in Canadian dollars (CAD).</p></article></div></div>
+      <div class="group first reveal"><div class="cards"><article class="card feat reveal" style="--d:140ms"><span class="badge">Start here</span><h3>Trial lesson and consultation</h3><p class="where2">In person, Toronto</p><ul><li>Your first private lesson with me</li><li>We talk through your goals</li><li>I show you where to start</li></ul><p class="price">Price from: <b>$99 CAD</b></p><a class="cbtn fill" href="#request" data-pick="trial">Book a Trial Lesson</a><p class="terms">You do not pay on this website. After we agree the details, I send you an invoice for the price shown. All prices are in Canadian dollars (CAD).</p></article><article class="card reveal" style="--d:280ms"><h3>Online trial lesson</h3><p class="where2">Online</p><ul><li>One introductory online lesson</li><li>One-on-one with me</li><li>Work with me from anywhere</li></ul><p class="price">Price from: <b>$35 CAD</b></p><a class="cbtn" href="#request" data-pick="online">Request online trial</a><p class="terms">You do not pay on this website. After we agree the details, I send you an invoice for the price shown. All prices are in Canadian dollars (CAD).</p></article></div></div>
       <div class="group reveal"><h3 class="gh">Wedding choreography</h3><div class="cards"><article class="card reveal" style="--d:140ms"><h3>Wedding choreography, 5 lessons</h3><p class="where2">In person, Toronto</p><ul><li>Choreography for your first dance</li><li>Five one-on-one lessons</li><li>From $130 per lesson</li></ul><p class="price">Price from: <b>$650 CAD</b></p><a class="cbtn" href="#request" data-pick="wedding">Request wedding lessons</a><p class="terms">You do not pay on this website. After we agree the details, I send you an invoice for the price shown. All prices are in Canadian dollars (CAD).</p></article></div></div>
       </div>
     </div>
@@ -613,7 +653,7 @@
 
 <div class="dock" id="dock">
   <a class="btn line" data-contact="wa" href="#">Message me</a>
-  <a class="btn gold" href="#request" data-pick="trial">Request a lesson</a>
+  <a class="btn gold" href="#request" data-pick="trial">Book a Trial Lesson</a>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -634,7 +674,7 @@
 
   const LESSONS = [
     { id: "trial", feat: true, badge: "Start here", title: "Trial lesson and consultation", where: "In person, Toronto", price: "$99",
-      bullets: ["Your first private lesson with me", "We talk through your goals", "I show you where to start"], btn: "Request trial lesson" },
+      bullets: ["Your first private lesson with me", "We talk through your goals", "I show you where to start"], btn: "Book a Trial Lesson" },
     { id: "online", title: "Online trial lesson", where: "Online", price: "$35",
       bullets: ["One introductory online lesson", "One-on-one with me", "Work with me from anywhere"], btn: "Request online trial" },
     { id: "wedding", title: "Wedding choreography, 5 lessons", where: "In person, Toronto", price: "$650",
@@ -849,6 +889,67 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && video.paused) startVideo();
     });
+  })();
+</script>
+
+<div class="gift-overlay" id="gift-overlay" aria-hidden="true">
+  <section class="gift-dialog" role="dialog" aria-modal="true" aria-labelledby="gift-title" aria-describedby="gift-description">
+    <button type="button" class="gift-close" id="gift-close" aria-label="Close gift card offer">×</button>
+    <p class="gift-kicker">A Christmas gift from Slavik</p>
+    <h2 id="gift-title">Make their Christmas dance.</h2>
+    <p class="gift-lede" id="gift-description">Give someone a joyful moment on the dance floor. Choose a gift card and let’s make this holiday one to remember.</p>
+    <div class="gift-options">
+      <article class="gift-option">
+        <div class="gift-art" aria-label="Blue Slavik Chichugin dance gift card">
+          <span class="gift-brand">SLAVIK CHICHUGIN · DANCE</span>
+          <span class="gift-art-title">A little time to dance</span>
+          <span class="gift-art-value">CA$99</span>
+        </div>
+        <h3>One private lesson</h3>
+        <p>A one-on-one lesson with Slavik.</p>
+        <a class="gift-buy" href="https://buy.stripe.com/8x2aEZdwl9jt7CccFrdQQ00" target="_blank" rel="noopener noreferrer">Buy today</a>
+      </article>
+      <article class="gift-option">
+        <div class="gift-art family" aria-label="Purple Slavik Chichugin family dance gift card">
+          <span class="gift-brand">SLAVIK CHICHUGIN · DANCE</span>
+          <span class="gift-art-title">Dance together</span>
+          <span class="gift-art-value">CA$199</span>
+        </div>
+        <h3>Family dance session</h3>
+        <p>A private one-hour group lesson for up to 8 family members.</p>
+        <a class="gift-buy" href="https://wa.me/14165695274?text=Hi%20Slavik%2C%20I%E2%80%99d%20like%20to%20order%20a%20CA%24199%20gift%20card%20for%20a%20one-hour%20family%20dance%20session%20for%20up%20to%208%20people.">Buy today</a>
+      </article>
+    </div>
+    <p class="gift-footnote">A personal gift from Slavik · Holiday gift cards</p>
+  </section>
+</div>
+<button class="gift-reopen" id="gift-reopen" type="button">Gift cards</button>
+
+<script>
+  (() => {
+    const overlay = document.getElementById('gift-overlay');
+    const closeButton = document.getElementById('gift-close');
+    const reopenButton = document.getElementById('gift-reopen');
+    const show = () => {
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      reopenButton.classList.remove('is-visible');
+      closeButton.focus({ preventScroll: true });
+    };
+    const hide = () => {
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      reopenButton.classList.add('is-visible');
+      try { sessionStorage.setItem('gift-card-offer-dismissed', '1'); } catch (error) {}
+    };
+    closeButton.addEventListener('click', hide);
+    reopenButton.addEventListener('click', show);
+    overlay.addEventListener('click', event => { if (event.target === overlay) hide(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && overlay.classList.contains('is-open')) hide(); });
+    let alreadyDismissed = false;
+    try { alreadyDismissed = sessionStorage.getItem('gift-card-offer-dismissed') === '1'; } catch (error) {}
+    if (alreadyDismissed) reopenButton.classList.add('is-visible');
+    else window.setTimeout(show, 450);
   })();
 </script>
 
